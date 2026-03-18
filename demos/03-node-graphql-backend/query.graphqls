@@ -1,0 +1,10 @@
+type Query {
+  users: [User!]!
+  user(id: ID!): User
+  orders: [Order!]!
+  order(id: ID!): Order
+}
+
+type Mutation {
+  createUser(input: createUserInput!): User!
+}

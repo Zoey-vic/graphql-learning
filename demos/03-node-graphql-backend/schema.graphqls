@@ -1,0 +1,27 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  address: Address!
+  orders: [Order!]!
+}
+
+type Address {
+  city: String
+  country: String
+}
+
+type Order {
+  id: ID!
+  total: Float!
+  status: String
+  items: [String!]
+  user: User
+}
+
+input createUserInput {
+  name: String!
+  email: String!
+  city: String!
+  country: String!
+}

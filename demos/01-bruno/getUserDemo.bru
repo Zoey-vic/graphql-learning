@@ -1,0 +1,52 @@
+meta {
+  name: getUserDemo
+  type: graphql
+  seq: 10
+}
+
+post {
+  url: https://graphqlzero.almansi.me/api
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query GetUserWithPosts($userOptions: PageQueryOptions, $postsOptions: PageQueryOptions) {
+    users(options: $userOptions) {
+      data {
+        id
+        name
+        email
+        posts(options: $postsOptions) {
+          data {
+            id 
+            title
+            body
+          }
+        }
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "userOptions": {
+      "paginate": {
+        "page": 2,
+        "limit": 2
+      }
+    }, 
+    "postsOptions": {
+      "paginate": {
+        "page": 1,
+        "limit": 1
+      }
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
